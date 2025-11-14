@@ -1,0 +1,14 @@
+package com.nt.serviceimpl;
+
+import com.nt.entity.Book;
+import com.nt.service.BookService;
+
+public class BookServiceImpl implements BookService {
+
+	@Override
+	public Book custmerSaveBooks(Book book) {
+		
+		return null;
+	}
+
+}

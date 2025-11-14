@@ -1,0 +1,5 @@
+package com.nt.serviceimpl;
+
+public class CategoryServiceImpl {
+
+}

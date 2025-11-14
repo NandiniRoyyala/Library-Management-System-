@@ -1,0 +1,7 @@
+package com.nt.serviceimpl;
+
+import com.nt.service.BookService;
+
+public class BookServiceImpl implements BookService {
+
+}

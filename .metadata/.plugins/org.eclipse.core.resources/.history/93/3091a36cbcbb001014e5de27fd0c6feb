@@ -1,0 +1,35 @@
+package com.nt.controller;
+
+import java.net.HttpURLConnection;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.nt.entity.Booking;
+import com.nt.modal.Constants;
+import com.nt.modal.ResponseMessege;
+import com.nt.repository.BookingRepo;
+
+@RestController
+public class BookingController {
+	
+	@Autowired
+	private BookingRepo repo;
+	
+public ResponseEntity<ResponseMessege> createBook(@RequestBody Booking booking){
+	try {
+		booking.setStatus("CREATED");
+		repo.save(booking);
+		System.out.println("Booking created;"+booking.getId());
+	
+	return ResponseEntity.ok(new ResponseMessege(HttpURLConnection.HTTP_OK,Constants.SUCCESS,"Booking created Succesfully",booking));
+	}
+	catch(Exception e) {
+		return ResponseEntity.ok(new ResponseMessege(HttpURLConnection.HTTP_INTERNAL_ERROR,Constants.FAILED,"Error while created booking"));
+		
+	}
+	
+}
+}

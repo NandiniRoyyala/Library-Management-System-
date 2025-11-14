@@ -1,0 +1,39 @@
+package com.nt.serviceimpl;
+
+import java.time.LocalDate;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.nt.entity.Issue;
+import com.nt.repository.IssueRepository;
+import com.nt.service.IssueService;
+@Service
+public class IssueServiceImpl implements IssueService {
+@Autowired
+private IssueRepository repo;
+	@Override
+	public Issue saveIssue(Issue issue) {
+	     if (issue.getIssueDate() == null) {
+	            issue.setIssueDate(LocalDate.now());
+	        }
+
+	        // Auto set due date if not provided (default: +10 days)
+	        if (issue.getDueDate() == null) {
+	            issue.setDueDate(issue.getIssueDate().plusDays(10));
+	        }
+
+	        issue.setStatus("Issued");
+	        issue.setFineAmount(0.0);
+	        return repo.save(issue);
+	    }
+	@Override
+	public List<Issue> getAllIssues() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+}
+	
+
+

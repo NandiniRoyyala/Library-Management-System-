@@ -1,0 +1,46 @@
+package com.nt.controller;
+
+import java.net.HttpURLConnection;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
+import com.nt.entity.Book;
+import com.nt.model.ResponseMessage;
+import com.nt.service.BookService;
+import com.nt.utility.Constants;
+
+public class BookController {
+	@Autowired
+    private	BookService service;
+	
+	@PostMapping("/savebooks")
+	public ResponseEntity<ResponseMessege> createBooks(@RequestBody Book book) {
+		 
+		try {
+			if (book.getTitle() == null || book.getTitle().isEmpty() ||
+				    book.getAuthor() == null || book.getAuthor().isEmpty()) {
+
+			
+			return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(new ResponseMessege(HttpURLConnection.HTTP_BAD_REQUEST, Constants.FAILED, "books name and title cannot be empty"));
+		}
+	  
+		Book custmerSaveBooks = service.custmerSaveBooks(book);
+		
+		if(custmerSaveBooks!=null) {
+	       return ResponseEntity.ok(new ResponseMessege(HttpURLConnection.HTTP_CREATED, Constants.SUCCESS, "custmer  books save successfully", book));
+		} else {
+			 return ResponseEntity.ok(new ResponseMessege(HttpURLConnection.HTTP_BAD_REQUEST, Constants.FAILED, "custmer  books save Failed", book));
+ 
+	       }
+
+		 }catch (Exception e) {
+			 return ResponseEntity.ok(new ResponseMessage(HttpURLConnection.HTTP_INTERNAL_ERROR, Constants.FAILED, "Internal server error"));
+		}
+	}
+	 
+
+}
